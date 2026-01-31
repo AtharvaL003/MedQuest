@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MedQuest: Kingdom of Blades & Brains</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Start Screen -->
+    <div id="startScreen" class="screen">
+        <div class="title-container">
+            <h1 class="game-title">MedQuest</h1>
+            <h2 class="game-subtitle">Kingdom of Blades & Brains</h2>
+        </div>
+        <div class="menu-buttons">
+            <button id="newGameBtn" class="menu-btn">New Game</button>
+            <button id="continueGameBtn" class="menu-btn" style="display: none;">Continue Game</button>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="gameScreen" class="screen" style="display: none;">
+        <!-- HUD -->
+        <div id="hud">
+            <div class="hud-top">
+                <div class="hud-section">
+                    <div class="health-container">
+                        <span class="hud-label">HP:</span>
+                        <div class="health-bar-bg">
+                            <div id="healthBar" class="health-bar"></div>
+                        </div>
+                        <span id="healthText" class="health-text">100/100</span>
+                    </div>
+                </div>
+                <div class="hud-section">
+                    <span class="hud-label">Weapon:</span>
+                    <span id="weaponName">Starter Sword (10 dmg)</span>
+                </div>
+                <div class="hud-section">
+                    <span class="hud-label">Medkits:</span>
+                    <span id="medkitDisplay">🩹🩹🩹</span>
+                </div>
+                <div class="hud-section">
+                    <span class="hud-label">Realm:</span>
+                    <span id="realmName">Meadow of Foundations</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Canvas -->
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- Mobile Controls -->
+        <div id="mobileControls" class="mobile-controls">
+            <div class="joystick-container">
+                <div id="joystick" class="joystick">
+                    <div id="joystickKnob" class="joystick-knob"></div>
+                </div>
+            </div>
+            <div class="action-buttons">
+                <button id="interactBtn" class="action-btn interact-btn">E</button>
+                <button id="dodgeBtn" class="action-btn dodge-btn">Dodge</button>
+                <button id="attackBtn" class="action-btn attack-btn">Attack</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Question Modal -->
+    <div id="questionModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="questionTitle">Medical Challenge</h2>
+                <span id="questionType" class="question-type"></span>
+            </div>
+            <div class="modal-body">
+                <p id="questionText" class="question-text"></p>
+                <div id="questionOptions" class="question-options"></div>
+                <div id="questionFeedback" class="question-feedback" style="display: none;"></div>
+            </div>
+            <div class="modal-footer">
+                <button id="submitAnswerBtn" class="modal-btn">Submit Answer</button>
+                <button id="closeModalBtn" class="modal-btn secondary" style="display: none;">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Boss Question Modal -->
+    <div id="bossQuestionModal" class="modal" style="display: none;">
+        <div class="modal-content boss-modal">
+            <div class="modal-header">
+                <h2>⚠️ Boss Weakness Quiz!</h2>
+            </div>
+            <div class="modal-body">
+                <p id="bossQuestionText" class="question-text"></p>
+                <div id="bossQuestionOptions" class="question-options"></div>
+                <div id="bossQuestionFeedback" class="question-feedback" style="display: none;"></div>
+            </div>
+            <div class="modal-footer">
+                <button id="submitBossAnswerBtn" class="modal-btn">Submit Answer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Victory Screen -->
+    <div id="victoryScreen" class="screen" style="display: none;">
+        <div class="title-container">
+            <h1 class="victory-title">🎉 Victory! 🎉</h1>
+            <h2 id="victoryMessage" class="victory-message"></h2>
+        </div>
+        <div class="menu-buttons">
+            <button id="nextRealmBtn" class="menu-btn">Next Realm</button>
+        </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="gameOverScreen" class="screen" style="display: none;">
+        <div class="title-container">
+            <h1 class="gameover-title">💀 Game Over 💀</h1>
+            <h2 class="gameover-message">You have been defeated!</h2>
+        </div>
+        <div class="menu-buttons">
+            <button id="restartBtn" class="menu-btn">Try Again</button>
+            <button id="mainMenuBtn" class="menu-btn secondary">Main Menu</button>
+        </div>
+    </div>
+
+    <!-- Final Victory Screen -->
+    <div id="finalVictoryScreen" class="screen" style="display: none;">
+        <div class="title-container">
+            <h1 class="final-victory-title">👑 LEGENDARY VICTORY! 👑</h1>
+            <h2 class="final-victory-message">You have conquered all realms!</h2>
+            <p class="final-victory-subtitle">You are a true Master of Medicine and Combat!</p>
+        </div>
+        <div class="menu-buttons">
+            <button id="playAgainBtn" class="menu-btn">Play Again</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
